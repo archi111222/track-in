@@ -1873,6 +1873,49 @@ h1,h2,h3{font-weight:500}
 .ftpl3{margin-top:48px;padding:22px 28px;border-top:0;background:#221E23}
 .site-foot .ftpl3+.fbot2{margin-top:28px;padding-top:0;border-top:0}
 @media (max-width:1200px){.fgrid.fg2 .fbrand .btn{margin-top:0;margin-bottom:0}.ftpl3{display:grid;gap:8px}.ftpl3 .ft-link{margin-left:0;justify-self:start;margin-top:6px}}
+/* v1.35: мобильная версия */
+.nwb{display:inline-block}
+#chatw{transition:opacity .3s,visibility .3s}
+@media (max-width:900px){#chatw.early{opacity:0;visibility:hidden;pointer-events:none}}
+#docs .dcard{padding-bottom:clamp(28px,2.4vw,44px)}
+@media (max-width:700px){
+ #format .fch{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+ #format .fch .call-v{aspect-ratio:16/10}
+ #format .fct{padding:0 4px 6px}
+ #format .pbtn{white-space:normal;text-align:left}
+}
+@media (max-width:600px){
+ .hero-advs .aprev .aprev-i.vprev{display:block;width:84px}
+ .hero-advs .aprev:has(.vprev){padding:10px 56px 10px 10px;gap:14px}
+ .vb-card{aspect-ratio:auto;display:flex;flex-direction:column;background:#221E23}
+ .vb-card img{position:relative;inset:auto;height:auto;aspect-ratio:16/9}
+ .vb-card::after{display:none}
+ .vb-dur{right:auto;left:16px;top:calc((100vw - 32px) * 9 / 16 - 72px);bottom:auto;transform:none;width:64px;height:64px;border-radius:50%;background:rgba(43,38,44,.55);border:1px solid rgba(245,241,232,.4);display:flex;align-items:center;justify-content:center;gap:0}
+ .vb-dur i{border-width:11px 0 11px 18px;margin-left:5px}
+ .vb-dur{width:56px;height:56px}
+ .vb-dur span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+ .vb-cap{position:relative;left:auto;bottom:auto;padding:22px 20px 24px;gap:0}
+ .vb-cap h2{font-size:24px}
+ .shead .pr-spill{justify-self:start}
+ #price .pc-btns{flex-direction:column;align-self:stretch;width:100%}
+ #price .pc-btns .btn{width:100%;margin-left:0}
+ .cs-way div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .cs-way span{justify-content:center;width:100%}
+ .tpl-form .cs-way div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #template .tdoc .tt span,.tpl-prev .tdoc .tt span{display:none}
+ .fbot2{gap:10px 20px}
+ .cs-msg:not(.chat-msg){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .cs-msg a{justify-content:center;padding:0 6px!important;gap:6px;font-size:12px;letter-spacing:.03em}
+ #format br.br-w,#format .hero-adv br{display:none}
+ #format .hero-adv .adv{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ #format .hero-adv .adv .fic{grid-row:auto!important}
+}
+@media (min-width:601px) and (max-width:900px){
+ .hx-media{aspect-ratio:4/3}
+ .hx-cta{flex-direction:row;align-items:center;gap:28px}
+ .btn-l{width:auto}
+ .hx h1{font-size:34px}
+}
 </style>
 
 
@@ -2248,7 +2291,7 @@ h1,h2,h3{font-weight:500}
 <section class="alt" id="docs">
   <div class="wrap">
     <div class="shead">
-      <div><div class="label">Документы</div><h2>У вас останутся <br class="br-d">12 рабочих инструментов</h2></div>
+      <div><div class="label">Документы</div><h2>У вас останутся <span class="nwb">12 рабочих инструментов</span></h2></div>
       <p class="lead">Каждый вы заполняете по своей компании, а автор курса проверяет и даёт комментарии.</p>
     </div>
     <div class="dcards">
@@ -2795,6 +2838,7 @@ h1,h2,h3{font-weight:500}
   // формы в прототипе никуда не отправляются
   [].slice.call(document.querySelectorAll("form")).forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();});});
 })();
+(function(){var c=document.getElementById("chatw"),h=document.getElementById("hero");if(!c||!h)return;function f(){c.classList.toggle("early",window.scrollY<h.offsetHeight-200);}f();window.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);})();
 </script>
 
 </body></html>
