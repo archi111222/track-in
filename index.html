@@ -1859,6 +1859,20 @@ h1,h2,h3{font-weight:500}
 .ftpl3 .ft-link{margin-left:auto}
 .site-foot .ftpl3+.fbot2{margin-top:0}
 @media (max-width:700px){.ftpl3{display:grid;gap:10px}.ftpl3 .ft-link{margin-left:0}}
+/* v1.34: подвал — навигация в две колонки, шаблон плашкой */
+.fnav2{display:grid;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:auto repeat(3,auto);gap:6px 48px;justify-content:start;align-items:start}
+.fnav2 h4{grid-column:1/-1;grid-row:1}
+.fgrid.fg2{align-items:stretch}
+.fg2 .fl{display:flex;flex-direction:column}
+.fgrid.fg2 .fbrand{flex:1}
+.fg2 .fr>div>p:last-child{margin-bottom:0}
+@media (min-width:1201px){.fg2 .fr>div>p{margin-bottom:10px}}
+.fgrid.fg2 .fbrand .btn{margin-bottom:0}
+.fgrid.fg2 .fbrand p{margin:12px 0 18px}
+.fgrid.fg2 .fbrand .btn{margin-top:auto}
+.ftpl3{margin-top:48px;padding:22px 28px;border-top:0;background:#221E23}
+.site-foot .ftpl3+.fbot2{margin-top:28px;padding-top:0;border-top:0}
+@media (max-width:1200px){.fgrid.fg2 .fbrand .btn{margin-top:0;margin-bottom:0}.ftpl3{display:grid;gap:8px}.ftpl3 .ft-link{margin-left:0;justify-self:start;margin-top:6px}}
 </style>
 
 
