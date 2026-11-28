@@ -2063,6 +2063,58 @@ h1,h2,h3{font-weight:500}
  #docs .dcard .dmod{position:relative;z-index:1}
  #docs .dcard .dnum{position:relative;z-index:1}
 }
+/* v1.38: мобильная — четвёртый проход */
+.ft3-ill{display:none}
+@media (max-width:600px){
+ .hx h1{letter-spacing:-.012em;font-size:min(31px,calc((100vw - 40px) / 13.25))}
+ /* кнопки в карточках под первым экраном */
+ .hero-advs .aprev,.hero-advs .aprev:has(.vprev){padding:8px 10px 8px 8px;gap:12px}
+ .hero-advs .aprev .aprev-go{display:none}
+ .hero-advs .aprev .aprev-i,.hero-advs .aprev .aprev-i.vprev{display:block;width:50px;flex:none}
+ .hero-advs .aprev .aprev-i.pmini{display:grid;align-content:center;gap:4px;padding:0 7px}
+ .hero-advs .pmini i{height:5px;background:linear-gradient(to right,var(--ink) 0 9px,transparent 9px 12px,var(--ph-line) 12px 100%)}
+ .hero-advs .pmini i:nth-child(2){margin-right:5px}
+ .hero-advs .pmini i:nth-child(3){margin-right:10px}
+ .hero-advs .aprev .aprev-i.vprev::after{width:20px;height:20px;margin:-10px 0 0 -10px}
+ .hero-advs .aprev .aprev-i.vprev::before{border-width:4px 0 4px 6px;margin:-4px 0 0 -2px}
+ .hero-advs .aprev b{font-size:14px;white-space:nowrap}
+ .hero-advs .aprev small{font-size:11.5px;white-space:nowrap;margin-top:1px}
+ .hero-advs .aprev small br{display:none}
+ .hero-advs .aprev>span:not(.aprev-i){min-width:0;flex:1}
+ /* пауза перед наездом «Что изменится» */
+ body.m-overlay .bvs-src>#change{margin-top:38vh}
+ /* кейсы: подпись в две строки рядом с фото */
+ #results .who{align-items:center;gap:12px}
+ #results.v-quote .rcard .who .rava{width:52px;height:52px}
+ #results .rcard .who b{font-size:13px;line-height:1.3}
+ #results .rcard .who span{font-size:12px;line-height:1.35;margin-top:3px}
+ /* программа: подпись у плюса */
+ #program .mod .more-l{gap:10px;font-size:11px;letter-spacing:.08em}
+ #program .mod .more-l .o{display:inline}
+ #program .mod[open] .more-l .o{display:none}
+ #program .mod[open] .more-l .c{display:inline}
+ #program .mod.closing .more-l .o{display:inline}
+ #program .mod.closing .more-l .c{display:none}
+ #program .mod summary{grid-template-columns:auto minmax(0,1fr) auto}
+ /* полный курс */
+ #price .pc-sub{font-size:13px}
+ /* инструменты: картинка в углу, линия на всю ширину */
+ #docs .dill{top:-12px;right:-26px;width:116px;transform:none}
+ #docs .dcard .dnum{margin-inline:-22px;padding:0 22px 18px;border-bottom:1px solid var(--line)}
+ #docs .dcard .list{margin-top:2px}
+ /* шаблон */
+ .lm2 .lm-act{display:grid;gap:10px;width:100%}
+ .lm2 .lm-act .btn{width:100%;justify-content:center}
+ /* подвал: картинка шаблона выглядывает справа */
+ .ftpl3{position:relative;overflow:hidden;padding-right:110px}
+ .ft3-ill{display:block;position:absolute;right:-26px;bottom:-36px;width:140px;pointer-events:none}
+}
+@media (max-width:374px){
+ .hero-advs .adv{padding:22px 14px}
+ .hero-advs .aprev,.hero-advs .aprev:has(.vprev){gap:10px}
+ .hero-advs .aprev .aprev-i,.hero-advs .aprev .aprev-i.vprev{width:44px}
+ .hero-advs .aprev small{font-size:11px}
+}
 </style>
 
 
@@ -2353,7 +2405,7 @@ h1,h2,h3{font-weight:500}
       <div class="pc-bento">
       <div class="pc-full">
         <div class="pcf-ill" aria-hidden="true"><svg viewBox="0 0 220 132" fill="none" stroke="currentColor" stroke-width="1"><line x1="0" y1="122.5" x2="220" y2="122.5"/><rect x="8.5" y="88.5" width="52" height="34"/><rect x="83.5" y="60.5" width="52" height="62"/><rect x="158.5" y="26.5" width="52" height="96" fill="currentColor" fill-opacity=".08"/><text x="16" y="115" font-size="11" stroke="none" fill="currentColor" font-family="inherit" letter-spacing="1">01</text><text x="91" y="115" font-size="11" stroke="none" fill="currentColor" font-family="inherit" letter-spacing="1">02</text><text x="166" y="115" font-size="11" stroke="none" fill="currentColor" font-family="inherit" letter-spacing="1">03</text><polyline points="34.5,88.5 109.5,60.5 184.5,26.5 210,8" stroke-dasharray="3 4"/><circle cx="210" cy="8" r="3.5" fill="currentColor" stroke="none"/></svg></div>
-        <div class="pcf-t"><h3>Полный курс</h3><p class="pc-sub">Все 3 модуля:<br> от фундамента до стратегии</p></div>
+        <div class="pcf-t"><h3>Полный курс</h3><p class="pc-sub">Все 3 модуля:<br class="br-d"> от фундамента до стратегии</p></div>
         <div class="pcf-p"><div class="pc-fp">140 000 ₽<s>220 000 ₽</s></div><div class="pcf-save"><em class="pc-save">Экономия 80 000 ₽</em><span>по сравнению с полной<br> стоимостью модулей</span></div></div>
         <button class="btn" type="button" data-pay="Все три модуля">Оплатить полный курс</button>
       </div>
@@ -2593,7 +2645,7 @@ h1,h2,h3{font-weight:500}
       <div><h4>Контакты</h4><p>+7 960 261-76-22</p><p>Telegram: @julia_kudashkina</p><p>MAX: <span class="wait">[ждём]</span></p><p>hello@track-in.ru</p></div>
       </div>
     </div>
-    <div class="ftpl3" id="footer-template"><h3>Шаблон «Карта компании» бесплатно</h3><p>Увидите, какие функции закрыты, где работу делают двое и&nbsp;где за&nbsp;неё никто не&nbsp;отвечает.</p><button class="ft-link" type="button" data-open="tpl-modal">Получить шаблон <i aria-hidden="true">→</i></button></div>
+    <div class="ftpl3" id="footer-template"><h3>Шаблон «Карта компании» бесплатно</h3><p>Увидите, какие функции закрыты, где работу делают двое и&nbsp;где за&nbsp;неё никто не&nbsp;отвечает.</p><button class="ft-link" type="button" data-open="tpl-modal">Получить шаблон <i aria-hidden="true">→</i></button><svg class="ft3-ill" viewBox="0 0 220 180" aria-hidden="true"><g transform="rotate(-40 205 200)"><rect x="92" y="52" width="104" height="136" fill="#E2DACD" stroke="#D5CCBE"/></g><g transform="rotate(-30 205 200)"><rect x="92" y="52" width="104" height="136" fill="#EBE5DA" stroke="#D5CCBE"/></g><g transform="rotate(-20 205 200)"><rect x="92" y="52" width="104" height="136" fill="#E2DACD" stroke="#D5CCBE"/></g><g transform="rotate(-10 205 200)"><rect x="92" y="52" width="104" height="136" fill="#EBE5DA" stroke="#D5CCBE"/></g><g transform="rotate(0 205 200)"><rect x="92" y="52" width="104" height="136" fill="#FFFDF9" stroke="#D5CCBE"/><rect x="102" y="64" width="46" height="4" fill="#2B262C"/><rect x="102" y="76" width="84" height="9" fill="#E2DACD"/><rect x="102" y="101" width="84" height="1" fill="#D5CCBE"/><rect x="106" y="93" width="22" height="3" fill="#B9B0A4"/><rect x="102" y="114" width="84" height="1" fill="#D5CCBE"/><rect x="106" y="106" width="16" height="3" fill="#B9B0A4"/><rect x="102" y="127" width="84" height="1" fill="#D5CCBE"/><rect x="106" y="119" width="24" height="3" fill="#B9B0A4"/><rect x="102" y="140" width="84" height="1" fill="#D5CCBE"/><rect x="106" y="132" width="18" height="3" fill="#B9B0A4"/><rect x="102" y="153" width="84" height="1" fill="#D5CCBE"/><rect x="106" y="145" width="20" height="3" fill="#B9B0A4"/><rect x="132" y="76" width="1" height="78" fill="#D5CCBE"/><rect x="158" y="76" width="1" height="78" fill="#D5CCBE"/><rect x="138" y="93" width="12" height="3" fill="#2B262C"/><rect x="164" y="106" width="14" height="3" fill="#B9B0A4"/></g></svg></div>
     <div class="fbottom fbot2"><span>© TRACK IN, 2026</span><a href="#top">Договор-оферта</a><a href="#top">Политика обработки персональных данных</a><a href="#top">Согласие на обработку персональных данных</a><span class="fdev">Разработка сайта <span class="wait">[как на track-in.ru]</span></span></div>
   </div>
 </footer>
